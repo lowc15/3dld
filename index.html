@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PayPal Payment Links</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .form-box {
+      background: #1c1c1c;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0070ba;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005c99;
+    }
+
+    .payment-list a {
+      display: block;
+      background: #222;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+    }
+
+    .payment-list a:hover {
+      background: #0070ba;
+    }
+
+    .price {
+      float: right;
+      color: #00ff99;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>PayPal Payments</h1>
+
+    <div class="form-box">
+      <input type="text" id="title" placeholder="Payment name (ex: Entry Fee)">
+      <input type="text" id="price" placeholder="Price (ex: $25)">
+      <input type="url" id="link" placeholder="PayPal payment link">
+      <button onclick="addPayment()">Add Payment</button>
+    </div>
+
+    <div class="payment-list" id="payments"></div>
+  </div>
+
+  <script>
+    function addPayment() {
+      const title = document.getElementById("title").value;
+      const price = document.getElementById("price").value;
+      const link = document.getElementById("link").value;
+
+      if (!title || !price || !link) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const payment = document.createElement("a");
+      payment.href = link;
+      payment.target = "_blank";
+      payment.innerHTML = `${title} <span class="price">${price}</span>`;
+
+      document.getElementById("payments").appendChild(payment);
+
+      document.getElementById("title").value = "";
+      document.getElementById("price").value = "";
+      document.getElementById("link").value = "";
+    }
+  </script>
+
+</body>
+</html>
